@@ -60,7 +60,7 @@ let i=0;function showMsg(){document.getElementById("msg").innerHTML=msgs[i];i=(i
 let score=0;function addLove(){score+=10;document.getElementById("love").innerHTML="النقط: "+score+" ❤️";if(score>=100){alert("كسبتي! انتي ملكة الحب 👑💖");fireworks()}}
 function playMusic(){
 document.getElementById("player").style.display="block";
-document.getElementById("yt").src="https://www.youtube.com/embed?listType=search&list=هيجيلي+موجوع+تامر+عاشور&autoplay=1";
+document.getElementById("yt").src="https://www.youtube.com/embed/0a3oQGKhp24?autoplay=1";
 }
 function fireworks(){for(let k=0;k<60;k++){let s=document.createElement("div");s.innerHTML=["🎆","🎇","✨","💖","👑","⭐"][Math.floor(Math.random()*6)];s.style.position="fixed";s.style.left=Math.random()*100+"%";s.style.top=Math.random()*60+"%";s.style.fontSize="32px";document.body.appendChild(s);setTimeout(()=>s.remove(),2500)}}
 </script>
