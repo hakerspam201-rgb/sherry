@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Sherry 👑</title>
+<style>
+body{background:#000;color:#fff;text-align:center;font-family:Arial;margin:0;overflow:hidden}
+h1{font-size:65px;background:linear-gradient(45deg,#ff4da6,#ffcc00,#ff4da6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:pulse 1s infinite}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.1)}100%{transform:scale(1)}}
+.big{font-size:160px;animation:pulse 1s infinite;text-shadow:0 0 40px #ff4da6}
+button{padding:15px 30px;font-size:20px;border-radius:50px;background:linear-gradient(45deg,#ff4da6,#ffcc00);color:#fff;border:none;margin:8px;box-shadow:0 0 25px #ff4da6}
+.box{background:rgba(255,255,255,0.1);padding:20px;margin:15px;border-radius:25px;border:2px solid #ff4da6;backdrop-filter:blur(10px)}
+#type{font-size:23px;color:#ffe066;min-height:80px}
+.heart{position:fixed;top:-30px;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+#love{font-size:22px;color:#00ffcc}
+</style>
+</head>
+<body>
+<div id="hearts"></div>
+<div class="big">👑</div>
+<h1>S H E R R Y</h1>
+<p style="font-size:22px">✨ ملكة قلبي ✨</p>
+<div id="type"></div>
+<div class="box">
+<p id="msg">دوسي هنا عشان تشوفي مفاجأة 💖</p>
+<button onclick="showMsg()">رسالة ليكي 💌</button>
+<button onclick="fireworks()">العاب نارية 🎆</button>
+<button onclick="playMusic()">شغلي اغنية 🎵</button>
+</div>
+<div class="box">
+<p>🎮 لعبة الحب: اجمعي 100 نقطة</p>
+<p id="love">النقط: 0 ❤️</p>
+<button onclick="addLove()">+ حب ❤️</button>
+</div>
+<div class="box">
+<p>عجبك الموقع يا شيري؟</p>
+<button onclick="alert('انا كنت عارف انه هيعجبك 💖👑')">اه تحفة 😍</button>
+<button onclick="alert('برضه هيعجبك، انا عامله بكل حبي 💖')">لسه بشوف 😅</button>
+</div>
+<p>⭐ معمول بحب، لشيري بس ⭐</p>
+<audio id="song" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+<script>
+let text="Sherry... انتي مش مجرد حد عادي، انتي احلى حاجة حصلت، والموقع ده معمول ليكي انتي بس، عشان انتي تستاهلي كل حاجة حلوة في الدنيا 💖👑✨";
+let j=0;function typing(){if(j<text.length){document.getElementById("type").innerHTML+=text.charAt(j);j++;setTimeout(typing,40)}}
+typing();
+let msgs=["انتي اجمل واحدة شافتها عيني 👑","ضحكتك دي بتنور الدنيا كلها ✨","مفيش زيك في الدنيا دي كلها 🌸","انتي اللي بتخلي اليوم احلى 💖","Sherry = الجمال كله على بعضه 😍"];
+let i=0;function showMsg(){document.getElementById("msg").innerHTML=msgs[i];i=(i+1)%msgs.length}
+let score=0;function addLove(){score+=10;document.getElementById("love").innerHTML="النقط: "+score+" ❤️";if(score>=100){alert("كسبتي! انتي ملكة الحب 👑💖");fireworks()}}
+function playMusic(){document.getElementById("song").play();alert("شغلتلك اغنية 💖🎵")}
+function fireworks(){for(let k=0;k<60;k++){let s=document.createElement("div");s.innerHTML=["🎆","🎇","✨","💖","👑","⭐"][Math.floor(Math.random()*6)];s.style.position="fixed";s.style.left=Math.random()*100+"%";s.style.top=Math.random()*60+"%";s.style.fontSize="35px";document.body.appendChild(s);setTimeout(()=>s.remove(),2500)}}
+for(let k=0;k<20;k++){let h=document.createElement("div");h.className="heart";h.innerHTML=["💖","🌸","✨","👑"][Math.floor(Math.random()*4)];h.style.left=Math.random()*100+"%";h.style.animationDuration=(Math.random()*3+2)+"s";h.style.fontSize="28px";document.body.appendChild(h)}
+</script>
+</body>
+</html>
