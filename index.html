@@ -1,13 +1,39 @@
 <!DOCTYPE html>
-<html lang="ar">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Marwan x Sherry ❤️</title>
+<html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marwan ❤️ Sherry</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial;text-align:center;color:#fff;background:linear-gradient(135deg,#ff0066,#7b00ff,#00ccff,#ffcc00);background-size:400% 400%;animation:bg 8s infinite;padding:25px 12px 50px;overflow-x:hidden}
-@keyframes bg{0%{background-position:0% 0%}50%{background-position:100% 100%}100%{background-position:0% 0%}}
-.crown{font-size:90px;filter:drop-shadow(0 0 30px #fff);animation:float 2s infinite}
-@keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-12px) scale(1.08)}}
-h1{font-size:54px;margin:5px 0;text
+body{margin:0;text-align:center;color:#fff;font-family:Arial;background:linear-gradient(45deg,#ff0066,#7b00ff,#00ccff);background-size:300% 300%;animation:b 6s infinite;padding:20px}
+@keyframes b{0%{background-position:0 0}50%{background-position:100% 100%}100%{background-position:0 0}}
+h1{font-size:50px;text-shadow:0 0 15px #fff;margin:10px}
+.m{background:#fff;color:#ff0066;padding:8px 20px;border-radius:50px;display:inline-block;font-weight:bold;font-size:22px}
+.box{background:rgba(0,0,0,.5);border:2px solid #fff;border-radius:20px;padding:18px;margin:15px auto;max-width:400px}
+button{width:90%;padding:14px;font-size:18px;font-weight:bold;border:none;border-radius:50px;margin:7px;color:#fff;background:linear-gradient(45deg,#ff0066,#ffcc00)}
+</style></head><body>
+<div style="font-size:80px">👑</div>
+<h1>SHERRY</h1>
+<div class="m">Made by MARWAN ❤️</div>
+<p style="font-size:20px">من مروان، لملكة قلبه ✨</p>
+<p id="type" style="font-size:20px;min-height:70px"></p>
+<div class="box">
+<p id="msg" style="font-size:20px">دوسي هنا 💖</p>
+<button onclick="showMsg()">رسالة من مروان 💌</button>
+<button onclick="playMusic()">شغلي اغنية 🎵</button>
+<button onclick="fireworks()">العاب نارية 🎆</button>
+</div>
+<div class="box">
+<p>لعبة الحب ❤️</p>
+<p id="love">النقط: 0</p>
+<button onclick="addLove()">+ حب ❤️</button>
+</div>
+<p>⭐ Marwan ❤️ Sherry ⭐</p>
+<audio id="song" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+<script>
+let t="Sherry... انا مروان، الموقع ده ليكي انتي بس، انتي احلى حاجة حصلت في حياتي 💖👑";
+let j=0;function typing(){if(j<t.length){document.getElementById("type").innerHTML+=t.charAt(j);j++;setTimeout(typing,40)}}typing();
+let m=["انتي اجمل واحدة 👑 - مروان","ضحكتك بتنور الدنيا ✨","مفيش زيك 🌸","انتي بتخلي يومي احلى 💖"];
+let i=0;function showMsg(){document.getElementById("msg").innerHTML=m[i];i=(i+1)%m.length}
+let s=0;function addLove(){s+=10;document.getElementById("love").innerHTML="النقط: "+s;if(s>=100){alert("كسبتي! انتي ملكة قلب مروان 👑");fireworks()}}
+function playMusic(){document.getElementById("song").play();alert("مروان شغلك اغنية 🎵")}
+function fireworks(){for(let k=0;k<40;k++){let d=document.createElement("div");d.innerHTML="🎆💖👑✨"[k%4];d.style.position="fixed";d.style.left=Math.random()*100+"%";d.style.top=Math.random()*60+"%";d.style.fontSize="30px";document.body.appendChild(d);setTimeout(()=>d.remove(),2000)}}
+</script></body></html>
