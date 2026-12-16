@@ -20,6 +20,8 @@ button:active{transform:scale(.97)}
 .ayah{font-size:20px;color:#fff;line-height:1.9}
 .marwan{font-size:18px;color:#ffcc00;margin-top:10px}
 #msg{font-size:20px;min-height:50px}
+#player{display:none;margin-top:10px}
+#player iframe{width:100%;height:220px;border-radius:20px;border:none}
 </style>
 </head>
 <body>
@@ -37,6 +39,7 @@ button:active{transform:scale(.97)}
 <p id="msg">دوسي هنا عشان تشوفي دعوة ليكي 💖</p>
 <button onclick="showMsg()">دعوة ليكي 🤲</button>
 <button onclick="playMusic()">اسمعي اغنية 🎵</button>
+<div id="player"><iframe id="yt" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
 <button onclick="fireworks()">العاب نارية 🎆</button>
 </div>
 
@@ -55,7 +58,10 @@ typing();
 let msgs=["ربنا يوفقك في كل خطوة في حياتك 🤲","ربنا يرزقك راحة البال والسعادة 💖","اتمنالك ايام كلها خير وفرح ✨","ربنا يحفظك ويبارك فيكي 🤲"];
 let i=0;function showMsg(){document.getElementById("msg").innerHTML=msgs[i];i=(i+1)%msgs.length}
 let score=0;function addLove(){score+=10;document.getElementById("love").innerHTML="النقط: "+score+" ❤️";if(score>=100){alert("كسبتي! انتي ملكة الحب 👑💖");fireworks()}}
-function playMusic(){window.open("https://www.youtube.com/results?search_query=هيجيلي+موجوع+تامر+عاشور","_blank")}
+function playMusic(){
+document.getElementById("player").style.display="block";
+document.getElementById("yt").src="https://www.youtube.com/embed?listType=search&list=هيجيلي+موجوع+تامر+عاشور&autoplay=1";
+}
 function fireworks(){for(let k=0;k<60;k++){let s=document.createElement("div");s.innerHTML=["🎆","🎇","✨","💖","👑","⭐"][Math.floor(Math.random()*6)];s.style.position="fixed";s.style.left=Math.random()*100+"%";s.style.top=Math.random()*60+"%";s.style.fontSize="32px";document.body.appendChild(s);setTimeout(()=>s.remove(),2500)}}
 </script>
 </body>
